@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+@theme {
+  /* Core Sanctuary Palette (Light - Default) */
+  --color-canvas: #fbf9f4;
+  --color-surface: #f4efe6;
+  --color-surface-sage: #ebf0ec;
+  --color-ink: #26322d;
+  --color-ink-muted: #54605b;
+  --color-border: #e4ddd0;
+
+  /* Brand & Spiritual Accents */
+  --color-primary: #5f7a6d;
+  --color-primary-hover: #465d52;
+  --color-spiritual: #8c829e;
+  --color-spiritual-tint: #f2eff6;
+  --color-spiritual-ink: #494058;
+  --color-gold: #b9975b;
+  --color-gold-ink: #6f562b;
+  --color-gold-tint: #f6efe2;
+  --color-blush: #c9a59b;
+  --color-blush-tint: #f7efec;
+
+  /* Calm Semantic States */
+  --color-success-ink: #355b48;
+  --color-success-bg: #ebf4ee;
+  --color-success-border: #c6dec9;
+
+  --color-pending-ink: #6e562c;
+  --color-pending-bg: #f8f1e4;
+  --color-pending-border: #e8d8b8;
+
+  --color-info-ink: #3f586c;
+  --color-info-bg: #edf2f6;
+  --color-info-border: #cbd8e3;
+
+  --color-alert-ink: #7e433e;
+  --color-alert-bg: #f9eceb;
+  --color-alert-border: #e6c9c6;
+
+  /* Fonts */
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-accent: "Cinzel", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Radii & Timing */
+  --radius-card: 1.25rem;
+  --radius-pill: 9999px;
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-breath: cubic-bezier(0.37, 0, 0.63, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: #dbe5de;
+  color: #26322d;
+}
+
+/* Soft focus rings for accessibility */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Soft calm background paper texture via subtle radial washes */
+.sanctuary-hero-bg {
+  background:
+    radial-gradient(60% 55% at 22% 28%, rgba(235, 240, 236, 0.92) 0%, rgba(251, 249, 244, 0) 70%),
+    radial-gradient(48% 50% at 82% 24%, rgba(242, 239, 246, 0.85) 0%, rgba(251, 249, 244, 0) 72%),
+    radial-gradient(45% 45% at 60% 88%, rgba(246, 239, 226, 0.72) 0%, rgba(251, 249, 244, 0) 75%),
+    var(--color-canvas);
+}
+
+@keyframes aura-breathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.34;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.52;
+  }
+}
+
+@keyframes halo-whisper {
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  70%, 100% {
+    transform: scale(1.52);
+    opacity: 0;
+  }
+}
+
+@keyframes moon-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 0.45;
+  }
+}
+
+@keyframes gold-shimmer {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(110%);
+  }
+}
+
+.animate-aura {
+  animation: aura-breathe 8s var(--ease-breath) infinite;
+}
+
+.animate-aura-delayed {
+  animation: aura-breathe 10s var(--ease-breath) 2.5s infinite;
+}
+
+.animate-halo {
+  animation: halo-whisper 5s var(--ease-calm) infinite;
+}
+
+.animate-moon-pulse {
+  animation: moon-pulse 3.6s var(--ease-breath) infinite;
+}
+
+.animate-shimmer {
+  animation: gold-shimmer 1.8s var(--ease-calm) 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-aura,
+  .animate-aura-delayed,
+  .animate-halo,
+  .animate-moon-pulse,
+  .animate-shimmer {
+    animation: none !important;
+  }
+}
